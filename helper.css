@@ -1,0 +1,286 @@
+:root {
+    --neon: #00ff41;
+    --dark: #000;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    background: var(--dark); 
+    color: #fff; 
+    font-family: 'Space Mono', monospace; 
+    overflow-x: hidden; 
+}
+
+/* Background Layer */
+#matrix-canvas { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    z-index: -1; 
+    opacity: 0.6; 
+}
+/* 1. Container ko Left/Right split karne ke liye */
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 25px;
+    pointer-events: auto !important; /* Click enable karne ke liye */
+}
+
+.contact-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 2. Right side waale social media accounts ke liye divider */
+.social-border {
+    border-left: 1px solid rgba(0, 255, 65, 0.3);
+    padding-left: 30px;
+}
+
+/* 3. Links ko active aur clickable banane ke liye (Sabse Important) */
+.contact-link {
+    color: var(--neon);
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    z-index: 9999 !important; /* Taaki layers ke upar rahe */
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    transition: 0.3s;
+}
+
+.contact-link:hover {
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon);
+}
+
+/* Mobile pe columns ko ek ke niche ek karne ke liye */
+@media (max-width: 768px) {
+    .contact-container { flex-direction: column; }
+    .social-border { border-left: none; border-top: 1px solid var(--neon); padding-top: 20px; padding-left: 0; }
+}
+/* Assistant Layer */
+#assistant { 
+    position: fixed; 
+    top: 50%; 
+    left: 3%; 
+    z-index: 2000; /* Isse sabse upar rakha hai */
+    width: 160px; 
+    pointer-events: none; 
+}
+
+#assistant img { 
+    width: 75px; 
+    filter: drop-shadow(0 0 10px var(--neon)); 
+}
+
+#speech-bubble { 
+    background: rgba(0, 15, 0, 0.95); 
+    border: 1px solid var(--neon); 
+    padding: 10px; 
+    border-radius: 4px; 
+    font-size: 11px; 
+    color: var(--neon); 
+    width: 180px; 
+    box-shadow: 0 0 15px rgba(0,255,65,0.2); 
+}
+
+/* Main Layout */
+.panel { 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    perspective: 1500px; /* Perspective thodi badhayi hai for 3D depth */
+}
+
+/* Hero Section Specific Fixes */
+/* HERO LAYOUT - SQUARE PHOTO FIX */
+.hero-flex {
+    display: flex !important;
+    align-items: center !important; /* Photo aur text ko vertical center rakhega */
+    justify-content: flex-start;
+    gap: 30px;
+    text-align: left;
+}
+
+.hero-photo-wrapper {
+    flex-shrink: 0; /* Isse photo choti ya stretch nahi hogi */
+    width: 180px;   /* Square Width */
+    height: 180px;  /* Square Height */
+    border: 2px solid var(--neon);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    z-index: 999;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+    background: #000;
+}
+
+.hero-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Square box ke andar photo ko perfect fit karega bina stretch kiye */
+    display: block !important;
+}
+
+.hero-content {
+    flex-grow: 1;
+}
+
+/* Glass Box ki width control karne ke liye */
+.glass-box {
+    width: 90% !important;
+    max-width: 850px !important;
+    padding: 30px !important;
+}
+
+
+/* Mobile par photo thodi choti aur center mein */
+@media (max-width: 768px) {
+    .hero-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-photo-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+}
+/* Projects Layout */
+.projects-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    overflow-y: auto;
+    max-height: 60vh; /* Taaki box se bahar na jaye */
+}
+
+.project-card {
+    background: rgba(0, 255, 65, 0.05);
+    border: 1px solid var(--neon);
+    width: 240px;
+    height: 380px;
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    background: rgba(0, 255, 65, 0.15);
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px var(--neon);
+}
+
+.project-link {
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto !important;
+}
+
+.project-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0, 255, 65, 0.3);
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.img-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--neon);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.project-card:hover .img-overlay { opacity: 1; }
+.project-card:hover .project-img { scale: 1.1; }
+
+/* Box & Typography */
+.glass-box { 
+    background: rgba(0, 5, 0, 0.95); 
+    border: 2px solid var(--neon); 
+    padding: 40px; 
+    border-radius: 10px; 
+    width: 85%; 
+    max-width: 900px; 
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.2);
+    visibility: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+.jump-text { opacity: 1 !important; visibility: visible !important; }
+
+.word { 
+    display: inline-block; 
+    white-space: pre; 
+    opacity: 0; 
+    color: var(--neon);
+    will-change: transform, opacity;
+}
+
+h1 { font-family: 'Syncopate', sans-serif; font-size: 2.5rem; color: var(--neon); margin-bottom: 20px; }
+h3 { color: var(--neon); margin-bottom: 20px; text-transform: uppercase; border-bottom: 1px solid var(--neon); display: inline-block; }
+h4 { color: var(--neon); margin: 10px 0; font-size: 1rem; }
+
+.project-card p { 
+    font-size: 0.7rem; 
+    line-height: 1.3; 
+    text-transform: uppercase;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.skill-tag { border: 1px solid var(--neon); padding: 5px 12px; margin: 5px; display: inline-block; font-size: 0.8rem; }
+.cta { border: 1px solid var(--neon); color: var(--neon); padding: 12px 25px; text-decoration: none; display: inline-block; margin-top: 20px; font-weight: bold; transition: 0.3s; }
+.cta:hover { background: var(--neon); color: #000; }
+
+/* Mobile Responsive Hero */
+@media (max-width: 768px) {
+    .hero-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .hero-photo-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+    h1 { font-size: 1.8rem; }
+}
